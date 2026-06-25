@@ -1,3 +1,4 @@
+# Kaggle Dataset: https://www.kaggle.com/datasets/camnugent/california-housing-prices
 # Experiment 1: Linear Regression for Housing Price Prediction
 
 
@@ -82,3 +83,88 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 # Create a Linear Regression model
 model = LinearRegression()
+
+
+# Train the Linear Regression model using the training data
+model.fit(X_train, y_train)
+
+
+# Predict housing prices for the test data
+y_pred = model.predict(X_test)
+
+
+# Calculate Mean Squared Error (MSE)
+mse = mean_squared_error(y_test, y_pred)
+
+
+# Calculate Root Mean Squared Error (RMSE)
+rmse = np.sqrt(mse)
+
+
+# Calculate R2 Score
+r2 = r2_score(y_test, y_pred)
+
+
+# Display the model performance results
+print("\nModel Performance:")
+print("Mean Squared Error (MSE):", mse)
+print("Root Mean Squared Error (RMSE):", rmse)
+print("R2 Score:", r2)
+
+
+# Display the first 10 actual and predicted house prices
+results = pd.DataFrame({
+    "Actual Price": y_test.values[:10],
+    "Predicted Price": y_pred[:10]
+})
+
+print("\nFirst 10 Actual and Predicted House Prices:")
+print(results)
+
+
+# Create a scatter plot of Actual Prices vs Predicted Prices
+plt.figure(figsize=(8, 6))
+plt.scatter(y_test, y_pred, alpha=0.5)
+
+plt.xlabel("Actual House Prices")
+plt.ylabel("Predicted House Prices")
+plt.title("Actual vs Predicted House Prices")
+
+plt.tight_layout()
+plt.show()
+
+
+# Calculate residuals
+# Residual = Actual Price - Predicted Price
+residuals = y_test - y_pred
+
+
+# Create a residual plot
+plt.figure(figsize=(8, 6))
+plt.scatter(y_pred, residuals, alpha=0.5)
+
+# Zero reference line
+plt.axhline(y=0, linestyle="--")
+
+plt.xlabel("Predicted House Prices")
+plt.ylabel("Residuals")
+plt.title("Residual Plot")
+
+plt.tight_layout()
+plt.show()
+
+
+# --- Summary ---
+# This program predicts house prices using Linear Regression.
+# It cleans missing data, converts text columns to numbers, scales values,
+# trains the model on 80% of the data, tests on 20%, and plots the results.
+#
+# Important Functions:
+# - pd.read_csv()      : Reads data from housing.csv.
+# - fillna()           : Fills missing numbers with median and text with mode.
+# - pd.get_dummies()   : Converts 'ocean_proximity' text into 0/1 columns.
+# - StandardScaler()   : Scales all features to a similar range.
+# - train_test_split() : Splits data into training (80%) and testing (20%).
+# - LinearRegression() : Learns the best line to predict house prices.
+# - mean_squared_error() / r2_score() : Checks how accurate the predictions are.
+# - plt.scatter()      : Draws graphs comparing actual vs predicted prices.
