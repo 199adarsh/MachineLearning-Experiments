@@ -1,3 +1,4 @@
+# Kaggle Dataset: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 import pandas as pd
 import matplotlib.pyplot as plt
 import numpy as np
@@ -186,3 +187,18 @@ plt.tight_layout()
 plt.savefig("roc_curves.png", dpi=150)
 plt.show()
 plt.close()
+
+
+# --- Summary ---
+# This program predicts customer churn using two models (Decision Tree and
+# Random Forest), compares their accuracy, and saves importance and ROC charts.
+#
+# Important Functions:
+# - pd.read_csv()           : Reads data from Telco-Customer-Churn.csv.
+# - pd.to_numeric()         : Converts TotalCharges to numbers; dropna() removes blanks.
+# - pd.get_dummies()        : Converts text columns into 0/1 columns.
+# - train_test_split()      : Splits data into 80% training and 20% testing.
+# - DecisionTreeClassifier(): Trains a single tree model to predict churn.
+# - RandomForestClassifier(): Trains 100 trees together for better accuracy.
+# - evaluate()              : Prints accuracy, precision, recall, F1, and ROC-AUC.
+# - roc_curve()             : Compares both models on an ROC graph.
