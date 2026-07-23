@@ -101,3 +101,88 @@ def evaluate(name, model, pred, prob):
         name, train_acc, test_acc, precision,
         recall, f1, auc
     ]
+
+dt_results = evaluate("Decision Tree", dt, dt_pred, dt_prob)
+rf_results = evaluate("Random Forest", rf, rf_pred, rf_prob)
+
+# 7. Compare Models
+results = pd.DataFrame(
+    [dt_results, rf_results],
+    columns=[
+        "Model", "Train Accuracy", "Test Accuracy",
+        "Precision", "Recall", "F1 Score", "ROC-AUC"
+    ]
+)
+
+print("\n========== MODEL COMPARISON ==========")
+print(results.round(4).to_string(index=False))
+
+print("\n========== INTERPRETATION ==========")
+
+if rf_results[6] > dt_results[6]:
+    print("Random Forest has better ROC-AUC.")
+else:
+    print("Decision Tree has equal or better ROC-AUC.")
+
+if rf_results[2] > dt_results[2]:
+    print("Random Forest has better test accuracy.")
+else:
+    print("Decision Tree has equal or better test accuracy.")
+
+if dt_results[1] - dt_results[2] > 0.10:
+    print("Decision Tree shows a large train-test gap.")
+else:
+    print("Decision Tree has a smaller train-test gap.")
+
+if rf_results[1] - rf_results[2] > 0.10:
+    print("Random Forest shows a large train-test gap.")
+else:
+    print("Random Forest has a smaller train-test gap.")
+
+# 8. Feature Importance Graph
+importance = rf.feature_importances_
+features = X.columns
+indices = np.argsort(importance)[::-1]
+
+plt.figure(figsize=(14, 7))
+plt.bar(range(len(features)), importance[indices])
+plt.xticks(
+    range(len(features)),
+    features[indices],
+    rotation=90
+)
+plt.xlabel("Features")
+plt.ylabel("Importance")
+plt.title("Random Forest Feature Importances")
+plt.tight_layout()
+plt.savefig("feature_importance.png", dpi=150)
+plt.show()
+plt.close()
+
+print("\nTop 10 Important Features:")
+for i in indices[:10]:
+    print(features[i], ":", round(importance[i], 4))
+
+# 9. ROC Curves
+dt_fpr, dt_tpr, _ = roc_curve(y_test, dt_prob)
+rf_fpr, rf_tpr, _ = roc_curve(y_test, rf_prob)
+
+plt.figure(figsize=(8, 6))
+plt.plot(
+    dt_fpr, dt_tpr,
+    label="Decision Tree (AUC = {:.2f})".format(dt_results[6])
+)
+plt.plot(
+    rf_fpr, rf_tpr,
+    label="Random Forest (AUC = {:.2f})".format(rf_results[6])
+)
+plt.plot([0, 1], [0, 1], "k--", label="Random Classifier")
+plt.xlabel("False Positive Rate")
+plt.ylabel("True Positive Rate")
+plt.title("ROC Curves")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.savefig("roc_curves.png", dpi=150)
+plt.show()
+plt.close()
