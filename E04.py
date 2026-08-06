@@ -46,3 +46,40 @@ y = df["label"]
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
+
+
+# Step 9: Create the Naïve Bayes classifier
+model = MultinomialNB()
+
+
+# Step 10: Train the model
+model.fit(X_train, y_train)
+
+
+# Step 11: Predict the class labels
+y_pred = model.predict(X_test)
+
+
+# Step 12: Calculate Accuracy, Precision, Recall and F1 Score
+accuracy = accuracy_score(y_test, y_pred)
+precision = precision_score(y_test, y_pred)
+recall = recall_score(y_test, y_pred)
+f1 = f1_score(y_test, y_pred)
+
+print("Accuracy :", accuracy)
+print("Precision:", precision)
+print("Recall   :", recall)
+print("F1 Score :", f1)
+
+
+# Step 13: Generate and display the Confusion Matrix using Matplotlib
+cm = confusion_matrix(y_test, y_pred)
+
+disp = ConfusionMatrixDisplay(
+    confusion_matrix=cm,
+    display_labels=["Ham", "Spam"]
+)
+
+disp.plot()
+plt.title("Confusion Matrix - Naïve Bayes")
+plt.show()
