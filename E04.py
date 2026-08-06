@@ -1,3 +1,4 @@
+# Kaggle Dataset: https://www.kaggle.com/datasets/team-ai/spam-text-message-classification
 # Step 1: Import the required libraries
 import pandas as pd
 import re
@@ -83,3 +84,19 @@ disp = ConfusionMatrixDisplay(
 disp.plot()
 plt.title("Confusion Matrix - Naïve Bayes")
 plt.show()
+
+
+# --- Summary ---
+# This program detects whether an email/message is Spam or Ham (not spam)
+# using Naive Bayes, then prints accuracy scores and shows a confusion matrix.
+#
+# Important Functions:
+# - pd.read_csv()      : Reads messages and labels from email_data.csv.
+# - clean_text()       : Makes text lowercase and removes symbols/extra spaces.
+# - map()              : Changes "spam" to 1 and "ham" to 0.
+# - TfidfVectorizer()  : Converts words into numbers based on word importance.
+# - train_test_split() : Splits data into 80% training and 20% testing.
+# - MultinomialNB()    : Trains the Naive Bayes model to classify spam vs ham.
+# - accuracy_score() / precision_score() / recall_score() / f1_score():
+#   Checks how accurate the spam detector is.
+# - ConfusionMatrixDisplay(): Draws the confusion matrix chart.
