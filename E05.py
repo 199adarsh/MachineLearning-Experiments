@@ -39,4 +39,39 @@ y_pred = knn.predict(X_test)
 # Step 9: Calculate and display the model accuracy 
 accuracy = accuracy_score(y_test, y_pred) 
  
-print("Accuracy:", accuracy)
+print("Accuracy:", accuracy) 
+ 
+# Step 10: Generate and display the classification report 
+print("\nClassification Report:") 
+print(classification_report(y_test, y_pred)) 
+ 
+# Step 11: Generate and display the confusion matrix 
+cm = confusion_matrix(y_test, y_pred) 
+ 
+print("\nConfusion Matrix:") 
+print(cm) 
+ 
+# Step 12: Plot and save the confusion matrix 
+plt.figure(figsize=(8, 6)) 
+plt.imshow(cm, interpolation="nearest", cmap="Blues") 
+plt.title("KNN Confusion Matrix") 
+plt.colorbar() 
+ 
+plt.xlabel("Predicted Label") 
+plt.ylabel("True Label") 
+ 
+plt.xticks(range(10)) 
+plt.yticks(range(10)) 
+ 
+# Display values inside the matrix 
+for i in range(10): 
+    for j in range(10): 
+        plt.text(j, i, cm[i, j], ha="center", va="center") 
+ 
+plt.tight_layout() 
+ 
+# Save the confusion matrix 
+plt.savefig("knn_confusion_matrix.png", dpi=300) 
+ 
+# Display the confusion matrix 
+plt.show()
