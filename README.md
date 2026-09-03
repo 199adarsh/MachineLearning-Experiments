@@ -5,3 +5,4 @@
 - `E02.py` - Experiment 2: Logistic Regression for Telco Customer Churn
 - `E03.py` - Experiment 3: Decision Tree vs Random Forest for Customer Churn
 - `E04.py` - Experiment 4: Naive Bayes Email Spam Classification
+- `E05.py` - Experiment 5: KNN Handwritten Digit Recognition

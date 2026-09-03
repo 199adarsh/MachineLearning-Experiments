@@ -1,3 +1,4 @@
+# Dataset: Built-in sklearn.datasets.load_digits (no Kaggle dataset required)
 import os 
 os.environ["LOKY_MAX_CPU_COUNT"] = "1" 
  
@@ -75,3 +76,17 @@ plt.savefig("knn_confusion_matrix.png", dpi=300)
  
 # Display the confusion matrix 
 plt.show()
+
+
+# --- Summary ---
+# This program recognizes handwritten digits (0 to 9) using the K-Nearest
+# Neighbors (KNN) algorithm, prints accuracy, and saves a confusion matrix image.
+#
+# Important Functions:
+# - load_digits()          : Loads built-in 8x8 images of digits 0 to 9.
+# - X / 16.0               : Scales pixel values to stay between 0 and 1.
+# - train_test_split()     : Splits data into 80% training and 20% testing.
+# - KNeighborsClassifier() : Looks at the 5 closest examples to guess the digit.
+# - accuracy_score()       : Shows overall percentage of correct predictions.
+# - classification_report(): Shows precision, recall, and F1 for each digit.
+# - confusion_matrix()     : Shows which digits were predicted right or wrong.
