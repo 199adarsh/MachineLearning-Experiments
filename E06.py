@@ -82,3 +82,72 @@ plt.title("Elbow Method for Optimal K")
 plt.xticks(range(1, 11))
 plt.grid(True)
 plt.show()
+
+
+# Step 6: Train Final K-Means Model
+
+# Create the final K-Means model using k = 5
+kmeans = KMeans(
+    n_clusters=5,
+    random_state=42,
+    n_init=10
+)
+
+# Fit the model and obtain cluster labels
+clusters = kmeans.fit_predict(X_scaled)
+
+# Add cluster labels to the dataframe
+df["Cluster"] = clusters
+
+# Display cluster assignments
+print("\nCustomer data with cluster labels:")
+print(df.head())
+
+
+# Step 7: Visualize Clusters
+
+# Get cluster centroids
+centroids = kmeans.cluster_centers_
+
+# Plot customers using the original feature values
+plt.figure(figsize=(9, 6))
+
+plt.scatter(
+    X["Annual Income (k$)"],
+    X["Spending Score (1-100)"],
+    c=df["Cluster"],
+    cmap="viridis",
+    s=60
+)
+
+# Convert scaled centroids back to original scale
+centroids_original = scaler.inverse_transform(centroids)
+
+# Display cluster centroids
+plt.scatter(
+    centroids_original[:, 0],
+    centroids_original[:, 1],
+    marker="X",
+    s=200,
+    c="red",
+    label="Centroids"
+)
+
+plt.xlabel("Annual Income (k$)")
+plt.ylabel("Spending Score (1-100)")
+plt.title("Customer Segmentation using K-Means")
+plt.legend()
+
+plt.show()
+
+
+# Step 8: Save Results
+
+# Save the dataframe with cluster labels
+df.to_csv(
+    "Mall_Customers_with_clusters.csv",
+    index=False
+)
+
+print("\nClustered dataset saved as:")
+print("Mall_Customers_with_clusters.csv")
