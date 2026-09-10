@@ -1,0 +1,84 @@
+# Experiment 6: K-Means Clustering for Customer Segmentation
+
+# Step 1: Import Libraries
+
+# Import pandas and matplotlib
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Import clustering algorithm and feature-scaling class
+from sklearn.cluster import KMeans
+from sklearn.preprocessing import StandardScaler
+
+
+# Step 2: Load Dataset
+
+# Load Mall_Customers.csv from the VPL execution directory
+df = pd.read_csv("Mall_Customers.csv")
+
+# Display the first five rows
+print("First 5 rows of the dataset:")
+print(df.head())
+
+# Display dataset shape
+print("\nShape of the dataset:")
+print(df.shape)
+
+# Display column names
+print("\nColumn names:")
+print(df.columns)
+
+
+# Step 3: Select Features
+
+# Select Annual Income (k$) and Spending Score (1-100)
+X = df[["Annual Income (k$)", "Spending Score (1-100)"]]
+
+
+# Step 4: Scale Data
+
+# Standardize the selected features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Convert scaled data into a DataFrame for display
+scaled_df = pd.DataFrame(
+    X_scaled,
+    columns=["Annual Income (Scaled)", "Spending Score (Scaled)"]
+)
+
+# Display a few rows of scaled data
+print("\nScaled data:")
+print(scaled_df.head())
+
+
+# Step 5: Elbow Method
+
+# Calculate inertia for k values from 1 to 10
+inertia = []
+
+for k in range(1, 11):
+    kmeans = KMeans(
+        n_clusters=k,
+        random_state=42,
+        n_init=10
+    )
+    kmeans.fit(X_scaled)
+    inertia.append(kmeans.inertia_)
+
+# Display inertia values
+print("\nInertia values:")
+for k, value in zip(range(1, 11), inertia):
+    print("k =", k, "Inertia =", value)
+
+# Plot the elbow curve
+plt.figure(figsize=(8, 5))
+plt.plot(range(1, 11), inertia, marker="o")
+
+plt.xlabel("Number of Clusters (K)")
+plt.ylabel("Inertia")
+plt.title("Elbow Method for Optimal K")
+
+plt.xticks(range(1, 11))
+plt.grid(True)
+plt.show()
