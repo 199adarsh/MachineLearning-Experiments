@@ -1,3 +1,4 @@
+# Kaggle Dataset: https://www.kaggle.com/datasets/vjchoudhary7/customer-segmentation-tutorial-in-python
 # Experiment 6: K-Means Clustering for Customer Segmentation
 
 # Step 1: Import Libraries
@@ -151,3 +152,18 @@ df.to_csv(
 
 print("\nClustered dataset saved as:")
 print("Mall_Customers_with_clusters.csv")
+
+
+# --- Summary ---
+# This program groups mall customers into 5 similar segments based on their
+# income and spending score using K-Means clustering, and saves the result.
+#
+# Important Functions:
+# - pd.read_csv()      : Loads customer data from Mall_Customers.csv.
+# - StandardScaler()   : Scales income and spending score to the same range.
+# - KMeans()           : Groups customers into clusters (first tests K=1 to 10
+#                        for the Elbow plot, then creates 5 final clusters).
+# - fit_predict()      : Finds clusters and assigns a cluster number to each row.
+# - inverse_transform(): Converts cluster centers back to original dollar/score values.
+# - plt.scatter()      : Draws the customer clusters and red cluster centers.
+# - df.to_csv()        : Saves the clustered data to Mall_Customers_with_clusters.csv.
