@@ -1,3 +1,4 @@
+# Dataset: Hardcoded in-memory transaction data (no Kaggle dataset required)
 import pandas as pd
 from itertools import combinations
 
@@ -67,3 +68,15 @@ for combo, sup in freq_sets.items():
                     "| Confidence:", round(conf, 2),
                     "| Lift:", round(lift_val, 2)
                 )
+
+
+# --- Summary ---
+# This program finds shopping patterns (Association Rules like "Bread -> Milk")
+# from small store basket data using Support, Confidence, and Lift.
+#
+# Important Functions & Concepts:
+# - pd.DataFrame()   : Stores whether each customer bought Bread, Milk, or Butter (1/0).
+# - combinations()   : Creates all possible product pairs and groups to check.
+# - Support          : How often items appear together across all baskets (>= 0.5).
+# - Confidence       : How often item B is bought when item A is bought (>= 0.7).
+# - Lift             : Checks if items are bought together more than by random chance.
