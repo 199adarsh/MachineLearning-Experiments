@@ -35,3 +35,35 @@ for size in range(1, len(cols) + 1):
 print("Frequent Itemsets:")
 for combo, sup in freq_sets.items():
     print(combo, "Support:", round(sup, 2))
+
+# Build rules from the frequent groups
+print("\nAssociation Rules:")
+
+for combo, sup in freq_sets.items():
+    if len(combo) < 2:
+        continue
+
+    # Split each group into antecedent and consequent
+    for size in range(1, len(combo)):
+        for lhs in combinations(combo, size):
+            rhs = tuple(item for item in combo if item not in lhs)
+
+            lhs_sup = freq_sets[lhs]
+            conf = sup / lhs_sup
+
+            # Apply the confidence threshold
+            if conf >= min_conf:
+                rhs_sup = sum(
+                    all(df.loc[idx, item] == 1 for item in rhs)
+                    for idx in range(rows)
+                ) / rows
+
+                # Calculate the lift of the rule
+                lift_val = conf / rhs_sup
+
+                print(
+                    lhs, "->", rhs,
+                    "| Support:", round(sup, 2),
+                    "| Confidence:", round(conf, 2),
+                    "| Lift:", round(lift_val, 2)
+                )
