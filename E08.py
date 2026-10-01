@@ -1,3 +1,4 @@
+# Kaggle Dataset: https://www.kaggle.com/datasets/shubhammehta21/movie-lens-small-latest-dataset
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -130,3 +131,16 @@ plt.close()
 # 15. Display successful execution
 print("\nGraphs saved: recommendations.png, similarity_heatmap.png")
 print("Program executed successfully.")
+
+
+# --- Summary ---
+# This program builds a movie recommender using User-Based Collaborative
+# Filtering. It finds users with similar taste and suggests top 10 new movies.
+#
+# Important Functions:
+# - pd.read_csv()       : Loads user ratings (ratings.csv) and titles (movies.csv).
+# - pivot_table()       : Turns ratings into a table (rows = users, columns = movies).
+# - cosine_similarity() : Measures how similar users' movie tastes are.
+# - groupby().mean()    : Calculates average rating for unseen movies from top 5 similar users.
+# - merge()             : Adds movie names to the recommended movie IDs.
+# - plt.barh() / plt.imshow(): Saves bar chart and user similarity heatmap images.
