@@ -68,3 +68,65 @@ candidate_ratings = ratings[
     ratings["userId"].isin(similar_users.index)
     & ~ratings["movieId"].isin(watched_movies)
 ].copy()
+
+# 11. Calculate average rating for each candidate movie
+recommendations = (
+    candidate_ratings.groupby("movieId")["rating"]
+    .mean()
+    .sort_values(ascending=False)
+    .head(10)
+    .reset_index()
+)
+
+# 12. Add movie titles
+recommendations = recommendations.merge(
+    movies[["movieId", "title"]],
+    on="movieId",
+    how="left"
+)
+
+recommendations = recommendations[
+    ["movieId", "title", "rating"]
+]
+
+recommendations = recommendations.rename(
+    columns={"rating": "average_rating"}
+)
+
+print("\nTop 10 Recommended Movies:")
+print(recommendations.to_string(index=False))
+
+# 13. Save bar chart
+if not recommendations.empty:
+    plt.figure(figsize=(10, 6))
+    plt.barh(
+        recommendations["title"],
+        recommendations["average_rating"]
+    )
+    plt.gca().invert_yaxis()
+    plt.xlabel("Average Rating")
+    plt.ylabel("Movie")
+    plt.title("Top 10 Recommended Movies")
+    plt.tight_layout()
+    plt.savefig("recommendations.png")
+    plt.close()
+
+# 14. Save user similarity heatmap
+display_count = min(10, len(similarity_df))
+
+plt.figure(figsize=(8, 6))
+plt.imshow(
+    similarity_df.iloc[:display_count, :display_count],
+    cmap="viridis"
+)
+plt.colorbar(label="Cosine Similarity")
+plt.title("User Similarity Heatmap")
+plt.xlabel("User")
+plt.ylabel("User")
+plt.tight_layout()
+plt.savefig("similarity_heatmap.png")
+plt.close()
+
+# 15. Display successful execution
+print("\nGraphs saved: recommendations.png, similarity_heatmap.png")
+print("Program executed successfully.")
