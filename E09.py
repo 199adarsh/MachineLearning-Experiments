@@ -1,3 +1,4 @@
+# Kaggle Dataset: https://www.kaggle.com/datasets/lakshmi25npathi/imdb-dataset-of-50k-movie-reviews
 # Experiment 9: NLP Text Classification - IMDb Sentiment Analysis
 
 import os
@@ -132,3 +133,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# --- Summary ---
+# This program reads IMDb movie reviews and predicts whether each review is
+# positive or negative using TF-IDF and Logistic Regression.
+#
+# Important Functions:
+# - clean_text()       : Lowercases text and removes HTML tags and symbols.
+# - train_test_split() : Splits reviews into 80% training and 20% testing.
+# - Pipeline()         : Runs two steps together: converts text to numbers
+#                        (TfidfVectorizer) and classifies sentiment (LogisticRegression).
+# - accuracy_score() / classification_report(): Checks prediction accuracy.
+# - main()             : Runs the full flow, saves predictions.csv and metrics.txt,
+#                        and tests 2 sample reviews.
