@@ -77,3 +77,58 @@ def main():
             random_state=42
         ))
     ])
+
+    # Train the pipeline
+    model.fit(X_train, y_train)
+
+    # Predict test labels
+    y_pred = model.predict(X_test)
+
+    # Evaluate model
+    accuracy = accuracy_score(y_test, y_pred)
+    report = classification_report(
+        y_test,
+        y_pred,
+        zero_division=0
+    )
+
+    print("\nValid dataset rows:", len(df))
+    print("Training rows:", len(X_train))
+    print("Testing rows:", len(X_test))
+    print("TF-IDF feature extraction: completed")
+    print("Logistic Regression training: completed")
+    print(f"Accuracy: {accuracy:.4f}")
+    print("\nClassification Report:")
+    print(report)
+
+    # Save predictions
+    pd.DataFrame({
+        "review": X_test.reset_index(drop=True),
+        "actual_sentiment": y_test.reset_index(drop=True),
+        "predicted_sentiment": y_pred
+    }).to_csv("predictions.csv", index=False)
+
+    # Save metrics
+    with open("metrics.txt", "w", encoding="utf-8") as f:
+        f.write(f"Accuracy: {accuracy:.4f}\n")
+        f.write("Classification Report:\n")
+        f.write(report)
+
+    # Predict sentiment for new reviews
+    new_reviews = [
+        "This movie was fantastic and I really enjoyed it.",
+        "The movie was boring and a complete waste of time."
+    ]
+
+    print("\nSentiment Predictions:")
+
+    for review in new_reviews:
+        prediction = model.predict([clean_text(review)])[0]
+        print("Review:", review)
+        print("Predicted sentiment:", prediction.upper())
+
+    print("\nGenerated files: predictions.csv, metrics.txt")
+
+
+if __name__ == "__main__":
+    main()
